@@ -1,0 +1,6 @@
+-r requirements.txt
+pycocotools==2.0.10
+pysodmetrics==1.5.1
+scikit-image==0.24.0
+transformers==4.57.6
+huggingface_hub==0.36.2

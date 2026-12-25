@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">HPE-UIC · Pattern Recognition 2026</title>
+  <desc id="desc">An oceanic manta ray between an underwater light field and a grid of quantized features.</desc>
+  <defs>
+    <linearGradient id="sea" x2="1" y2=".18">
+      <stop stop-color="#05182e"/><stop offset=".57" stop-color="#08385e"/><stop offset="1" stop-color="#076576"/>
+    </linearGradient>
+    <linearGradient id="back" x1=".2" y1="0" x2=".7" y2="1">
+      <stop stop-color="#b0fff4"/><stop offset=".35" stop-color="#35d3d4"/><stop offset=".7" stop-color="#1b8fb0"/><stop offset="1" stop-color="#63ebe1"/>
+    </linearGradient>
+    <linearGradient id="belly" x1=".5" y1="0" x2=".5" y2="1">
+      <stop stop-color="#f6ffff"/><stop offset=".74" stop-color="#81ede6"/><stop offset="1" stop-color="#3fc4c9"/>
+    </linearGradient>
+    <path id="wave" d="M-70 232C180 144 368 337 640 192S993 102 1040 161S1180 245 1280 149"/>
+    <rect id="cell" width="13" height="13" rx="2.5"/>
+    <g id="column">
+      <use xlink:href="#cell" opacity=".4"/><use xlink:href="#cell" y="20" opacity=".7"/>
+      <use xlink:href="#cell" y="40"/><use xlink:href="#cell" y="60" opacity=".24"/>
+      <use xlink:href="#cell" y="80" opacity=".57"/><use xlink:href="#cell" y="100" opacity=".88"/>
+      <use xlink:href="#cell" y="120" opacity=".3"/>
+    </g>
+    <clipPath id="frame"><rect width="1200" height="250" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path d="M0 0H1200V250H0Z" fill="url(#sea)"/>
+    <path fill="#a4fdf8" opacity=".055" d="M651 0H777L408 250H376ZM793 0H847L537 250H483ZM904 0H1080L675 250H570Z"/>
+    <g stroke="#6be8e6" fill="none" stroke-width="1.2" opacity=".17">
+      <use xlink:href="#wave" y="-20"/><use xlink:href="#wave" y="-11" x="4"/>
+      <use xlink:href="#wave" y="-2" x="8"/><use xlink:href="#wave" y="7" x="12"/>
+      <use xlink:href="#wave" y="16" x="16"/><use xlink:href="#wave" y="25" x="20"/>
+      <use xlink:href="#wave" y="34" x="24"/><use xlink:href="#wave" y="43" x="28"/>
+      <use xlink:href="#wave" y="52" x="32"/><use xlink:href="#wave" y="61" x="36"/>
+      <use xlink:href="#wave" y="70" x="40"/><use xlink:href="#wave" y="79" x="44"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <text x="60" y="60" font-size="18" font-weight="bold" fill="#77f5e2" letter-spacing="4">PATTERN RECOGNITION 2026</text>
+      <text x="54" y="153" font-size="96" font-weight="bold" fill="#f5fcff" letter-spacing="-4">HPE-UIC</text>
+      <text x="60" y="199" font-size="24" fill="#d1ecf4">Underwater compression with hybrid priors</text>
+    </g>
+    <g transform="translate(552 1) rotate(-7 231 125)">
+      <path d="M249 157C331 191 452 146 512 195C439 149 333 204 234 159Z" fill="#67d5d6"/>
+      <path fill="url(#back)" d="M179 100C124 95 62 62 15 23Q8 18 11 29C35 114 104 143 161 149Q193 160 241 169L265 168C295 133 358 161 445 55Q460 32 440 41C384 73 307 91 256 99Q216 88 179 100Z"/>
+      <path fill="#087899" d="M17 32Q83 119 182 117L187 144Q42 136 17 32ZM263 115Q347 114 437 52Q356 133 262 147Z"/>
+      <path fill="url(#belly)" d="M11 23Q46 124 151 128Q171 125 185 116Q223 105 263 119Q322 146 440 51Q367 139 286 149Q257 157 248 170Q187 177 153 146Q41 133 11 23Z"/>
+      <path fill="#1898af" d="M158 120Q178 83 210 92Q233 95 253 100Q268 108 279 124Q216 101 158 120Z"/>
+      <path fill="#74e7dd" d="M175 122C162 113 166 89 142 80Q134 78 138 85C149 99 137 118 158 128Q170 133 175 122ZM250 121C263 101 259 89 279 82Q289 79 285 86C274 97 288 123 267 127Q253 131 250 121Z"/>
+      <path d="M176 120Q212 101 251 120Q215 115 176 120Z" fill="#062d46"/>
+      <g stroke="#d9fffc" stroke-width="1.7" fill="#072f4a">
+        <circle cx="158" cy="115" r="4"/><circle cx="270" cy="115" r="4"/>
+      </g>
+      <path fill="none" stroke="#238fa0" stroke-width="2" stroke-linecap="round" d="M178 132l10 5M179 139l11 5M184 147l10 4M253 132l-10 5M254 139l-11 5M250 147l-10 4"/>
+    </g>
+    <g fill="#86fff0" transform="translate(1020 38)">
+      <use xlink:href="#column" x="0" y="20" opacity=".25"/>
+      <use xlink:href="#column" x="20" opacity=".8"/>
+      <use xlink:href="#column" x="40" y="40" opacity=".63"/>
+      <use xlink:href="#column" x="60" y="20" opacity=".95"/>
+      <use xlink:href="#column" x="80" y="40" opacity=".76"/>
+      <use xlink:href="#column" x="100" opacity=".55"/>
+      <use xlink:href="#column" x="120" y="20" opacity=".28"/>
+    </g>
+  </g>
+</svg>
