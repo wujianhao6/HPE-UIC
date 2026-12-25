@@ -86,7 +86,7 @@ class Prior(nn.Module):
 
 
 def pool():
-    # Only the public TR splits. No private images were provided.
+    # Select codebook training images from the three public training splits.
     data = []
     for task, count in [("suim", 1421), ("ruod", 5179), ("usod", 4000)]:
         v = cache(task)

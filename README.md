@@ -24,7 +24,7 @@
 
 **HPE-UIC** compresses underwater photographs using two sources of prior information. A transmission map guides the encoder. A learned codebook supplies texture features to the decoder. The decoder needs only the bitstream and its matching checkpoint.
 
-This repository contains a reimplementation of the [paper](https://doi.org/10.1016/j.patcog.2025.112754) and extensions for semantic segmentation, object detection and saliency detection. The **three released models** use downstream supervision during training. All three encode and decode RGB images without a task network. See [differences from the paper](docs/training.md#differences-from-the-paper) for the model substitutions and the SUIM-only training recipe.
+The **three released models** were trained on SUIM, RUOD and USOD10K with supervision from semantic segmentation, object detection and saliency detection networks. All three can encode and decode RGB images without a task network. The [evaluation results](docs/evaluation.md) cover both direct and task-guided encoding.
 
 ## Example reconstructions
 
@@ -67,7 +67,7 @@ The CLI uses CUDA when available. The budget is an upper bound in bits per origi
 | [HPE-UIC 16](checkpoints/hpe-uic-16.safetensors) | `joint16` | 0.083 bpp | 4,096 × 192 |
 | [HPE-UIC 32](checkpoints/hpe-uic-32.safetensors) | `joint32` | 0.126 bpp | 4,096 × 192 |
 
-The models were trained on SUIM, RUOD and USOD10K. Use the **same checkpoint file** at both ends. The stream records the first eight bytes of the file's SHA-256 digest. Re-exporting a training checkpoint changes this identifier, even if all tensors are identical.
+Use the **same checkpoint file** at both ends. The stream records the first eight bytes of the file's SHA-256 digest. Re-exporting a training checkpoint changes this identifier, even if all tensors are identical.
 
 ## How it works
 

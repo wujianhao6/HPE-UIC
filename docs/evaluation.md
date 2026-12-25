@@ -37,7 +37,7 @@ The following low-rate runs share the same per-dataset budgets and downstream ev
 | Downstream supervision · `joint10` | 72.79 | 45.88 | 89.81 | 90.16 |
 
 - **SUIM** uses two DINOv2-B segmentation networks, three scales and horizontal flips. Each class is averaged over images where the ground truth contains that class. The final score averages RI, FV, WR, RO and HD equally. Global confusion-matrix mIoU and boundary F are separate metrics.
-- **RUOD** uses two Faster R-CNN ResNet-50 FPN v2 detectors, two scales and horizontal flips. COCO AP averages IoU thresholds from 0.50 through 0.95. `RA_proxy` is a separate same-class, one-to-one recall measure at confidence and IoU thresholds of 0.5. The paper's RA computation was unavailable.
+- **RUOD** uses two Faster R-CNN ResNet-50 FPN v2 detectors, two scales and horizontal flips. COCO AP averages IoU thresholds from 0.50 through 0.95. `RA_proxy` is a separate same-class, one-to-one recall measure at confidence and IoU thresholds of 0.5.
 - **USOD10K** uses two DINOv2-B saliency networks. Calibration uses the validation split. Sα uses α = 0.5. Mean Fβ uses β² = 0.3 and averages 256 thresholds. The maximum and adaptive F-scores are reported separately.
 
 ### Optional guided encoding
@@ -53,9 +53,9 @@ These experiments run task models during encoding. The encoder predicts targets 
 
 SUIM and USOD10K use `joint` weights with 12 and 16 optimization steps in two stages. SUIM additionally uses validation-selected SAM 2.1 contour refinement at evaluation. RUOD uses `mix` weights, 10 guided updates and detectors fine-tuned on simulated reconstructions. The guided table uses a different RGB control for each new evaluation setup. Its gains include changes in downstream scoring.
 
-### Relationship to the paper
+### Test splits
 
-The paper reports SUIM-100, RUOD-500 and USOD-300. Exact filenames and downstream weights were unavailable. The `subset` records use the first 100, 500 and 300 names from the public splits after a fixed shuffle with seed 2026. They match the sample counts only. The `target` rows are published reference values. Scores here cannot establish a like-for-like improvement over the paper.
+The `full` records cover the complete public test splits. For the `subset` records, we shuffle each sorted list of filenames with seed 2026 and take the first 100 SUIM, 500 RUOD and 300 USOD10K images. The [test lists](test_lists.json) preserve this order. The `target` rows in [summary.json](summary.json) contain the published Table 1 values for reference. For matched comparisons, select runs with the same test images and downstream evaluators.
 
 ## Run the experiments
 

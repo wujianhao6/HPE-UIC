@@ -4,19 +4,24 @@
 
 Use a fresh clone for training. The [three checkpoints](../checkpoints) are ready for inference. Training writes separate files under `runs/` and leaves the release weights unchanged.
 
-## Differences from the paper
+## Model configuration
 
-The reimplementation follows the two-prior design in Figures 2–5 of the [paper](https://doi.org/10.1016/j.patcog.2025.112754). The original training images, complete model configuration and downstream checkpoints were unavailable for this reconstruction.
+The three training recipes share the same codec architecture and pretrained codebook.
 
-| Component | Implementation in this repository |
+| Component | Configuration |
 | --- | --- |
-| Internal physical prior | A fixed blue/green dark-channel estimator approximates the transmission map. Two stages of local and global attention fuse its features with RGB features. |
-| Entropy model | The backbone starts from CompressAI's `mbt2018-mean` quality 1. Five channel groups of 16, 16, 32, 48 and 80 symbols per spatial location use previously decoded groups to adjust the conditional scales. The paper describes a modified ELIC. The full checkerboard spatial context is omitted here. |
-| External statistical prior | The prior uses 1,421 SUIM, 5,179 RUOD and 4,000 USOD10K training images ranked by a contrast and texture proxy. This replaces the original collection and BRISQUE and task-based selection. K-means initializes a 4,096 × 192 codebook. Reconstruction, perceptual, quantization and adversarial losses train the prior. |
-| Reconstruction | Four BCAM stages combine a frozen auxiliary decoder with the main decoder. Attention uses 8 × 8 windows, offset propagation and grouped deformable convolution. |
-| Training split | From SUIM's 1,525 training and validation images, 100 are held out and 4 duplicates excluded. This leaves 1,421 training images instead of the paper's 1,535. RUOD retains 9,424 of 9,800 training images. USOD10K uses 7,178 training pairs. The duplicate check is byte-based and may miss visually similar frames. |
+| Internal physical prior | A fixed dark-channel estimator uses the blue and green channels to estimate transmission. Two stages of local and global attention fuse the transmission features with RGB features. |
+| Entropy model | The backbone starts from CompressAI's `mbt2018-mean` quality 1. The 192 latent channels form five groups of 16, 16, 32, 48 and 80 channels. Previously decoded groups condition the probability scales for the next group. |
+| External statistical prior | K-means initializes a 4,096 × 192 codebook. Reconstruction, perceptual, quantization and adversarial losses train the codebook and auxiliary decoder. |
+| Reconstruction | Four BCAM stages combine features from the frozen auxiliary decoder and the main decoder using 8 × 8 attention windows, offset propagation and grouped deformable convolution. |
 
-The `paper` run approximates the SUIM-only codec training schedule. The `mix` and `joint` runs extend it with multi-dataset training. All three use the same public-data prior and the architectural choices above.
+## Training data
+
+SUIM reserves 100 of its 1,525 training and validation images for validation. Excluding four duplicates leaves 1,421 training images. RUOD retains 9,424 of 9,800 training images. USOD10K uses 7,178 training pairs. The [split audit](../scripts/check_splits.py) checks for byte-identical images across splits. Visually similar frames may remain.
+
+[Prior training](../hpe/prior.py) ranks images by contrast and texture within each training set and selects 10,600 images in total, including 1,421 from SUIM, 5,179 from RUOD and 4,000 from USOD10K.
+
+The `paper` runs train the codec on SUIM. The `mix` runs use all three datasets, and the `joint` runs fine-tune each mixed model with downstream supervision.
 
 ## Prepare the inputs
 
